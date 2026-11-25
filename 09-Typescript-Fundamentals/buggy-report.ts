@@ -73,7 +73,7 @@ function slaHours(priority: number): number {
   if (priority === CRITICAL_PRIORITY) {
     return CRITICAL_SLA_HOURS;
   }
-  return priority < NORMAL_MAX_PRIORITY ? NORMAL_SLA_HOURS : LOW_SLA_HOURS;
+  return priority <= NORMAL_MAX_PRIORITY ? NORMAL_SLA_HOURS : LOW_SLA_HOURS;
 }
 
 function hoursLeft(request: ServiceRequest): number {
@@ -94,8 +94,8 @@ function slaText(request: ServiceRequest): string {
 
 function oldestOpen(list: ServiceRequest[], count: number): ServiceRequest[] {
   return list
-    .sort((a, b) => b.hoursOpen - a.hoursOpen)
     .filter(isOpen)
+    .sort((a, b) => b.hoursOpen - a.hoursOpen)
     .slice(0, count);
 }
 
@@ -117,7 +117,7 @@ function main(): void {
     }
   }
 
-  const averageOpenHours = totalOpenHours / requests.length;
+  const averageOpenHours = totalOpenHours / openCount;
 
   // 2. Oldest open requests
   const oldest = oldestOpen(requests, TOP_OLDEST);

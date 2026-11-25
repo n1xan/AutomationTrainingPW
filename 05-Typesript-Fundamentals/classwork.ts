@@ -1,10 +1,10 @@
-const statuses1: string[] = ['Submitted', 'In Review', 'Resolved'];
+const statuses: string[] = ['Submitted', 'In Review', 'Resolved'];
 
-statuses1[0];                    // 'Submitted'
-statuses1[statuses1.length - 1];  // 'Resolved'
-statuses1.at(-1);                // 'Resolved'
-statuses1[5];                    // undefined
-statuses1.length;                // 3
+statuses[0];                    // 'Submitted'
+statuses[statuses.length - 1];  // 'Resolved'
+statuses.at(-1);                // 'Resolved'
+statuses[5];                    // undefined
+statuses.length;                // 3
 
 //----------------------------------------------------------------------------------------
 
