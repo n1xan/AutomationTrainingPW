@@ -17,7 +17,7 @@ export function toRequest(value: unknown): ServiceRequest {
     throw new Error('Priority not in range 1-5');
   }
 
-  if (v.status != 'Submitted' || v.status != 'In Review' || v.status !=  'Resolved') {
+  if (v.status != 'Submitted' && v.status != 'In Review' && v.status !=  'Resolved') {
     throw new Error('Status is not within expected values.');
   }
 
@@ -26,4 +26,20 @@ export function toRequest(value: unknown): ServiceRequest {
   }
 
   return v as ServiceRequest;
+}
+
+export function validateAll(values: unknown[]) {
+
+  const validValues: ServiceRequest[] = [];
+  const invalidValues: unknown[] = [];
+
+  for(let i = 0; i < values.length; i ++) {
+    try {
+      validValues.push(toRequest(values[i]));
+    } catch(e) {
+      invalidValues.push(values[i])
+    }
+  }
+
+  return {validValues, invalidValues}
 }

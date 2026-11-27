@@ -1,9 +1,9 @@
 import { ServiceRequest } from "./types";
 
-function slaHours(priority: number): number {
+export function slaHours(priority: number): number {
   if (priority < 1 || priority > 5) throw new Error(`Bad priority: ${priority}`);
   return priority === 1 ? 4 : priority <= 3 ? 24 : 72;
 }
 
-const isOverdue = (r: ServiceRequest): boolean =>
+export const isOverdue = (r: ServiceRequest): boolean =>
   r.status !== 'Resolved' && r.hoursOpen > slaHours(r.priority);

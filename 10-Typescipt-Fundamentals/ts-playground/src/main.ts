@@ -1,16 +1,17 @@
 import { readRequests } from './files.ts';
-import { toRequest } from './validation.ts'
+import { validateAll } from './validation.ts'
+import { buildReport } from './reports.ts'
+import { writeSummary } from './files.ts'
 export {}
 
 function main(): void {
 
    const raw = readRequests('src/data/requests.json');   // unknown[]
-   const requests = toRequest(raw);
-//   const { valid, invalid } = validateAll(raw);
-//   const report = buildReport(valid);
+   const { validValues, invalidValues } = validateAll(raw);
+   const report = buildReport(validValues);
 //   printReport(report, invalid);
-//   writeSummary('out/summary.json', report);
-//   process.exitCode = invalid.length > 0 ? 1 : 0;
+   writeSummary('out/summary.json', report);
+   process.exitCode = invalidValues.length > 0 ? 1 : 0;
 }
 
 main();

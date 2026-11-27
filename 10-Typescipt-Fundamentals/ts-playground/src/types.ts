@@ -1,3 +1,5 @@
+import { isOverdue } from "./sla";
+
 export type Status = 'Submitted' | 'In Review' | 'Resolved';
 export type ServiceRequest = {
   id: number; 
@@ -6,3 +8,8 @@ export type ServiceRequest = {
   status: Status; 
   hoursOpen: number;
 };
+export type ServiceRequestReportLine = {
+  slaHours: number;
+  isOverdue: boolean;
+  request: ServiceRequest;
+}
