@@ -8,6 +8,14 @@ describe('sla tests', () => {
     expect(slaHours(1)).toBe(4);
   });
 
+  test('returns 24 hours for priority 4', () => {
+    expect(slaHours(3)).toBe(24);
+  });
+
+  test('returns 72 hours for priority 5', () => {
+    expect(slaHours(5)).toBe(72);
+  });
+  
   test('marks an open P1 request as overdue after 5 hours', () => {
         // Arrange
         const request: ServiceRequest = {
