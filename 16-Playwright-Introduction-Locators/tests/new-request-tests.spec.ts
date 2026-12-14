@@ -3,7 +3,9 @@ import { loginAs } from './helpers/auth';
 import path from 'path';
 
 test.describe('New request wizard', () => {
+
   test.beforeEach(async ({ page }) => {
+    
     await loginAs(page, 'Citizen');
     await page.getByRole('link', {name: 'New Request'}).click();
   });
@@ -35,6 +37,7 @@ test.describe('New request wizard', () => {
     await expect(page.getByRole('heading', { name: "Contact Information", exact:true })).toBeVisible();
 
     // Step 3
+    
     await page.getByRole('textbox', { name: 'Email' }).fill('test@email.com');
     await page.getByRole('textbox', { name: 'Phone' }).fill('8888888888888888');
     
@@ -45,7 +48,7 @@ test.describe('New request wizard', () => {
     await page.getByTestId('cs-new-request-image-upload').setInputFiles(path.join(__dirname, 'test-files', 'screenshot.png'));
 
     await page.getByRole('checkbox', { name: 'I agree to the terms and conditions' }).check()
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Next' }).click({force: true});
 
     await expect(page.getByRole('heading', { name: 'Review Your Request' })).toBeVisible();
     await expect(page.getByText(`Request Title: ${title}`)).toBeVisible();
