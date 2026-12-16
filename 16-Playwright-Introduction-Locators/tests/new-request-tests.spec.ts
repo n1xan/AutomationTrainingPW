@@ -72,6 +72,8 @@ test.describe('New request wizard', () => {
     await expect(page.getByText(`City: ${city}`)).toBeVisible();
     await expect(page.getByText(`Postal Code: ${postalCode}`)).toBeVisible();
     await expect(page.getByText(`Location Description: ${locationDescription}`)).toBeVisible();
+
+    // Step 4
     await expect(page.getByText(description)).toBeVisible();
     await expect(page.getByText(`Preferred Contact Method: ${contactMethod}`)).toBeVisible();
     await expect(page.getByText(`Email: ${email}`)).toBeVisible();
@@ -82,6 +84,7 @@ test.describe('New request wizard', () => {
     await expect(page.getByText(`Is this an emergency?: ${isEmergency ? 'Yes' : 'No'}`)).toBeVisible();
     await expect(page.getByText(`Date of Request: ${requestDate}`)).toBeVisible();
     
+    // Submit Request
     const requestsResponsePromise = page.waitForResponse(response =>
       response.url().includes('/requests') && response.request().method() === 'POST');
     await page.getByRole('button', { name: 'Submit Request' }).click();
